@@ -40,7 +40,7 @@ export default function PrivacyPage() {
       <section>
         <h2>Analytics</h2>
         <p>
-          {site.gaId
+          {site.gtmId || site.gaId
             ? "This site uses Google Analytics 4 to understand which pages and services visitors are interested in. It records anonymised usage data such as pages viewed, approximate location, device type, and which buttons were tapped. It does not record your name, phone number, or message content."
             : "Analytics is not currently enabled on this site. If Google Analytics 4 is switched on later, this section should be updated to say what it records."}
         </p>

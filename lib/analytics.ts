@@ -14,18 +14,28 @@ export type AnalyticsEvent =
   | "instagram_click"
   | "portfolio_interaction";
 
-type GtagWindow = Window & {
+type AnalyticsWindow = Window & {
+  dataLayer?: Record<string, unknown>[];
   gtag?: (command: "event", name: string, params?: Record<string, unknown>) => void;
 };
 
 /**
- * Fires a GA4 event when analytics is configured. No-ops silently otherwise,
- * so CTAs behave identically whether or not GA4 is set up.
+ * Sends an analytics event. With Google Tag Manager configured, the event is
+ * pushed to the dataLayer as a custom event for the container to forward to
+ * GA4; otherwise it goes straight to gtag.js. No-ops silently when neither is
+ * configured, so CTAs behave identically with or without analytics.
  */
 export function trackEvent(event: AnalyticsEvent, params?: Record<string, unknown>): void {
-  if (!site.gaId) return;
   if (typeof window === "undefined") return;
-  const { gtag } = window as GtagWindow;
-  if (typeof gtag !== "function") return;
-  gtag("event", event, params);
+  const w = window as AnalyticsWindow;
+
+  if (site.gtmId) {
+    w.dataLayer = w.dataLayer || [];
+    w.dataLayer.push({ event, ...params });
+    return;
+  }
+
+  if (!site.gaId) return;
+  if (typeof w.gtag !== "function") return;
+  w.gtag("event", event, params);
 }

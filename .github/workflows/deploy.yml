@@ -30,6 +30,10 @@ jobs:
       NEXT_PUBLIC_BASE_PATH: ""
       NEXT_PUBLIC_SITE_URL: https://slayedbybedoya.com
 
+      # Google Tag Manager container. Its Google tag sends to GA4 property
+      # G-9EBRYHTYMN. With this set, NEXT_PUBLIC_GA_ID below is ignored.
+      NEXT_PUBLIC_GTM_ID: GTM-PJ5MCL64
+
       # NEXT_PUBLIC_* values are inlined into client-side JavaScript, so they
       # are public by nature. Set them as repository VARIABLES, not Secrets:
       #   Settings -> Secrets and variables -> Actions -> Variables tab
