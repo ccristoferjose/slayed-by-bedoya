@@ -44,7 +44,17 @@ export const site = {
   /** Canonical origin, used for metadata and the sitemap. */
   url: env(process.env.NEXT_PUBLIC_SITE_URL, "https://slayedbybedoya.com"),
 
-  /** GA4 measurement ID. Leave empty to disable analytics entirely. */
+  /**
+   * Google Tag Manager container ID, e.g. GTM-XXXXXXX. When set, analytics
+   * runs through this container (which owns the GA4 Google tag) and `gaId`
+   * is ignored, so page views are never sent twice.
+   */
+  gtmId: env(process.env.NEXT_PUBLIC_GTM_ID, ""),
+
+  /**
+   * GA4 measurement ID for loading gtag.js directly. Used only when `gtmId`
+   * is empty. Leave both empty to disable analytics entirely.
+   */
   gaId: env(process.env.NEXT_PUBLIC_GA_ID, ""),
 } as const;
 
