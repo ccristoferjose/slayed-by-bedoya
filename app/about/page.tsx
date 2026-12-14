@@ -163,8 +163,6 @@ export default function AboutPage() {
             <WhatsAppButton
               label="Contact Bedoya on WhatsApp"
               message={whatsappMessages.general}
-              event="whatsapp_service_click"
-              eventParams={{ location: "about_page" }}
             />
             <Link href="/portfolio" className="link-rule">
               View Portfolio

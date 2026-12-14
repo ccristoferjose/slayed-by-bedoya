@@ -5,6 +5,7 @@ import { Container } from "@/components/ui/Container";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Reveal } from "@/components/ui/Reveal";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+import type { CtaLocation } from "@/lib/whatsapp-tracking";
 
 const steps = [
   {
@@ -37,9 +38,11 @@ const steps = [
 type BridalExperienceProps = {
   /** Hidden on /bridal, where the visitor is already on the bridal page. */
   showSecondaryCta?: boolean;
+  /** `cta_location` for the WhatsApp CTA: a card on the homepage, page body on /bridal. */
+  ctaLocation?: CtaLocation;
 };
 
-export function BridalExperience({ showSecondaryCta = true }: BridalExperienceProps) {
+export function BridalExperience({ showSecondaryCta = true, ctaLocation = "service_card" }: BridalExperienceProps) {
   return (
     <section aria-labelledby="bridal-experience" className="bg-ink py-20 text-ivory lg:py-32">
       <Container size="wide">
@@ -101,8 +104,8 @@ export function BridalExperience({ showSecondaryCta = true }: BridalExperiencePr
               <WhatsAppButton
                 label="Ask About Your Wedding Date"
                 message={whatsappMessages.bridalDate}
-                event="whatsapp_bridal_click"
-                eventParams={{ location: "bridal_experience" }}
+                serviceType="bridal"
+                ctaLocation={ctaLocation}
                 className="!bg-ivory !text-ink hover:!bg-nude"
               />
               {/* {showSecondaryCta ? (

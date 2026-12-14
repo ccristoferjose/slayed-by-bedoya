@@ -5,6 +5,7 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Reveal } from "@/components/ui/Reveal";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+import { serviceTypeFor } from "@/lib/whatsapp-tracking";
 import { FinalCTA } from "./FinalCTA";
 
 export type OfferingPoint = {
@@ -22,8 +23,6 @@ type OfferingPageProps = {
   points: OfferingPoint[];
   ctaHeading: string;
   ctaBody: string;
-  /** GA4 location tag for this page's CTAs. */
-  analyticsLocation: string;
 };
 
 /**
@@ -39,7 +38,6 @@ export function OfferingPage({
   points,
   ctaHeading,
   ctaBody,
-  analyticsLocation,
 }: OfferingPageProps) {
   return (
     <>
@@ -131,8 +129,8 @@ export function OfferingPage({
                 <WhatsAppButton
                   label={service.ctaLabel}
                   message={service.whatsappMessage}
-                  event="whatsapp_service_click"
-                  eventParams={{ service: service.slug, location: analyticsLocation }}
+                  serviceType={serviceTypeFor(service.slug)}
+                  ctaLocation="service_page"
                 />
               </div>
             </Reveal>
@@ -144,6 +142,8 @@ export function OfferingPage({
         heading={ctaHeading}
         body={ctaBody}
         message={service.whatsappMessage}
+        serviceType={serviceTypeFor(service.slug)}
+        ctaLocation="service_page"
         image={service.image ?? "/images/final-cta.jpg"}
         imageAlt={service.imageAlt ?? service.name}
       />

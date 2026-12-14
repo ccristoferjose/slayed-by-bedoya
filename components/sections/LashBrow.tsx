@@ -31,8 +31,7 @@ export function LashBrow() {
             label="Ask About Lash &amp; Brow Services"
             message={category.cta!.message}
             variant="outline"
-            event="whatsapp_service_click"
-            eventParams={{ service: "lash-brow", location: "home_lash_brow" }}
+            ctaLocation="service_card"
             srLabel="Ask about lash and brow services — opens a WhatsApp conversation in a new tab"
             className="shrink-0"
           />

@@ -62,7 +62,7 @@ export function Footer() {
               label="WhatsApp"
               message={whatsappMessages.general}
               variant="link"
-              event="whatsapp_footer_click"
+              ctaLocation="footer"
               className="!text-[0.6875rem] !tracking-[0.22em] !text-taupe hover:!text-burgundy"
             />
             {site.email ? (

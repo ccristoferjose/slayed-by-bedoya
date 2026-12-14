@@ -20,7 +20,6 @@ export default function EducationPage() {
       label="Education"
       title="Private makeup lessons"
       intro="A lesson on your own face, with your own products, aimed at the looks you actually want to be able to do. No generic routine, no tutorial you'll never repeat."
-      analyticsLocation="education_page"
       body={[
         "Most people don't need more products — they need to know what the ones they own are for, and why the technique that works on someone else's face doesn't work on theirs.",
         "A lesson starts by looking at what you already have and what you're currently doing. From there we work through placement, blending, and finish for your features specifically, at whatever pace you need.",

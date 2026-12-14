@@ -57,8 +57,7 @@ export function PersonalShopping() {
                 label="Ask About Personal Shopping"
                 message={service.whatsappMessage}
                 variant="outline"
-                event="whatsapp_service_click"
-                eventParams={{ service: service.slug, location: "home_personal_shopping" }}
+                ctaLocation="service_card"
               />
               <Link href="/personal-shopping" className="link-rule">
                 Details

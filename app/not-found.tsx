@@ -22,8 +22,6 @@ export default function NotFound() {
             <WhatsAppButton
               label="Message on WhatsApp"
               message={whatsappMessages.general}
-              event="whatsapp_service_click"
-              eventParams={{ location: "not_found" }}
             />
             <Link href="/portfolio" className="link-rule">
               View Portfolio

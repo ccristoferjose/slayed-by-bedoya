@@ -3,6 +3,7 @@ import Link from "next/link";
 import { whatsappMessages } from "@/lib/whatsapp";
 import { Container } from "@/components/ui/Container";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+import type { CtaLocation, ServiceType } from "@/lib/whatsapp-tracking";
 
 type FinalCTAProps = {
   heading?: string;
@@ -10,6 +11,10 @@ type FinalCTAProps = {
   image?: string;
   imageAlt?: string;
   message?: string;
+  /** `service_type` for the WhatsApp CTA. */
+  serviceType?: ServiceType;
+  /** `cta_location` for the WhatsApp CTA; set only when the banner sits on a service page. */
+  ctaLocation?: CtaLocation;
   secondary?: { label: string; href: string };
 };
 
@@ -19,6 +24,8 @@ export function FinalCTA({
   image = "/images/final-cta.jpg",
   imageAlt = "Beauty portrait photographed in warm low light",
   message = whatsappMessages.general,
+  serviceType = "general",
+  ctaLocation,
   secondary = { label: "View Services", href: "/services" },
 }: FinalCTAProps) {
   return (
@@ -46,8 +53,8 @@ export function FinalCTA({
             <WhatsAppButton
               label="Message on WhatsApp"
               message={message}
-              event="whatsapp_service_click"
-              eventParams={{ location: "final_cta" }}
+              serviceType={serviceType}
+              ctaLocation={ctaLocation}
               className="!bg-ivory !text-ink hover:!bg-nude"
             />
             <Link

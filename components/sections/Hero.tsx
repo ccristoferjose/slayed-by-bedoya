@@ -49,7 +49,7 @@ export function Hero() {
             <WhatsAppButton
               label="Contact on WhatsApp"
               message={whatsappMessages.general}
-              event="whatsapp_hero_click"
+              ctaLocation="hero"
               className="!bg-ivory !text-ink hover:!bg-nude"
             />
             <Link
