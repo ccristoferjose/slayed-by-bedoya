@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { createWhatsAppUrl, whatsappMessages } from "@/lib/whatsapp";
-import { trackEvent } from "@/lib/analytics";
+import { whatsAppClickHandlers } from "@/lib/analytics";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
 /**
@@ -35,7 +35,7 @@ export function FloatingWhatsApp() {
       href={createWhatsAppUrl(whatsappMessages.general)}
       target="_blank"
       rel="noopener noreferrer"
-      onClick={() => trackEvent("whatsapp_floating_click")}
+      {...whatsAppClickHandlers("general")}
       aria-label="Message Slayed by Bedoya on WhatsApp — opens in a new tab"
       tabIndex={visible ? 0 : -1}
       aria-hidden={!visible}

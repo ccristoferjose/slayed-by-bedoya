@@ -20,7 +20,6 @@ export default function PersonalShoppingPage() {
       label="Shopping"
       title="Personal beauty shopping"
       intro="Personalized guidance for choosing makeup that fits your complexion, your style, your routine, and your budget — instead of buying on a guess and finding out it's wrong at home."
-      analyticsLocation="personal_shopping_page"
       body={[
         "Beauty counters are designed to sell, not to match. Store lighting flatters everything, testers are contaminated, and the shade that looked right at the counter oxidises two hours later.",
         "A shopping session fixes that. Shades are matched properly, products are chosen for what your skin actually does through the day, and anything that won't work for you gets ruled out before you pay for it.",

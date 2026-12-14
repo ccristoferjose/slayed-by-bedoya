@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Service } from "@/lib/services";
 import { Reveal } from "@/components/ui/Reveal";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+import { serviceTypeFor } from "@/lib/whatsapp-tracking";
 
 type ServicePreviewProps = {
   service: Service;
@@ -60,8 +61,8 @@ export function ServicePreview({ service, index }: ServicePreviewProps) {
             label={service.ctaLabel}
             message={service.whatsappMessage}
             variant="outline"
-            event="whatsapp_service_click"
-            eventParams={{ service: service.slug, location: "home_featured" }}
+            serviceType={serviceTypeFor(service.slug)}
+            ctaLocation="service_card"
           />
           {service.hasDetailPage ? (
             <Link href={`/services/${service.slug}`} className="link-rule">

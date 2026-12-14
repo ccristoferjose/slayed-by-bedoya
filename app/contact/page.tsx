@@ -36,8 +36,6 @@ export default function ContactPage() {
               <WhatsAppButton
                 label="Message Slayed by Bedoya on WhatsApp"
                 message={whatsappMessages.general}
-                event="whatsapp_service_click"
-                eventParams={{ location: "contact_page" }}
               />
             </div>
 

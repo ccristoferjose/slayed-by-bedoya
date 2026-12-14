@@ -20,7 +20,6 @@ export default function BeautyConsultationPage() {
       label="Consultations"
       title="Personal beauty consultation"
       intro="For clients who want direction without booking an appointment in the chair — what suits you, what to buy, what to stop buying, and how to build a routine you'll actually keep up with."
-      analyticsLocation="consultation_page"
       body={[
         "Not every question needs a makeup appointment. Sometimes the problem is a routine that takes too long, a collection full of things that don't go together, or simply not knowing what suits your face.",
         "A consultation is the conversation version of the service — an honest assessment of what you own, what your features want, and what's worth changing.",

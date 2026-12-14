@@ -1,18 +1,11 @@
 "use client";
 
+import type { MouseEvent } from "react";
 import { site } from "./site";
+import type { CtaLocation, ServiceType } from "./whatsapp-tracking";
 
-/** GA4 event names used across the site. Keep this list in sync with the CTAs. */
-export type AnalyticsEvent =
-  | "whatsapp_hero_click"
-  | "whatsapp_service_click"
-  | "whatsapp_bridal_click"
-  | "whatsapp_professional_click"
-  | "whatsapp_floating_click"
-  | "whatsapp_footer_click"
-  | "whatsapp_nav_click"
-  | "instagram_click"
-  | "portfolio_interaction";
+/** Analytics event names used across the site. */
+export type AnalyticsEvent = "whatsapp_click" | "instagram_click" | "portfolio_interaction";
 
 type AnalyticsWindow = Window & {
   dataLayer?: Record<string, unknown>[];
@@ -38,4 +31,40 @@ export function trackEvent(event: AnalyticsEvent, params?: Record<string, unknow
   if (!site.gaId) return;
   if (typeof w.gtag !== "function") return;
   w.gtag("event", event, params);
+}
+
+/**
+ * A second activation of the same CTA within this window is treated as the
+ * same intent (a double-click opens two tabs but is still one enquiry).
+ */
+const REPEAT_WINDOW_MS = 800;
+let lastClick: { key: string; at: number } | null = null;
+
+/** Records one `whatsapp_click`. Parameters are closed lists — never URLs or message text. */
+export function trackWhatsAppClick(serviceType: ServiceType, ctaLocation?: CtaLocation): void {
+  const key = `${serviceType}|${ctaLocation ?? ""}`;
+  const now = Date.now();
+  if (lastClick && lastClick.key === key && now - lastClick.at < REPEAT_WINDOW_MS) return;
+  lastClick = { key, at: now };
+
+  trackEvent("whatsapp_click", {
+    service_type: serviceType,
+    // Always present, even when undefined: GTM's data model keeps keys from
+    // earlier pushes, so omitting it would let a previous click's value leak in.
+    cta_location: ctaLocation,
+  });
+}
+
+/**
+ * Click handlers for a WhatsApp link. `onClick` covers mouse, touch, keyboard
+ * (Enter), and Ctrl/Cmd-click; `onAuxClick` adds middle-click, which opens the
+ * link in a new tab without firing `click`. Right-click is not counted.
+ */
+export function whatsAppClickHandlers(serviceType: ServiceType, ctaLocation?: CtaLocation) {
+  return {
+    onClick: () => trackWhatsAppClick(serviceType, ctaLocation),
+    onAuxClick: (e: MouseEvent<HTMLAnchorElement>) => {
+      if (e.button === 1) trackWhatsAppClick(serviceType, ctaLocation);
+    },
+  };
 }
