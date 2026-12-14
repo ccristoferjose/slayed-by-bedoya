@@ -15,7 +15,7 @@ export const imageManifest: Record<string, readonly number[]> = {
   "/images/contact.jpg": [256, 384, 640, 828, 1080, 1200],
   "/images/final-cta.jpg": [256, 384, 640, 828, 1080, 1170],
   "/images/hero.jpg": [256, 384, 640, 828, 1067],
-  "/images/og-image.jpg": [256, 384, 640, 828, 1080, 1200],
+  "/images/og-image.jpg": [256, 384, 640, 828, 1080, 1440, 1920],
   "/images/portfolio-01.jpg": [256, 384, 640, 828, 1080, 1122],
   "/images/portfolio-02.jpg": [256, 384, 640, 828, 962],
   "/images/portfolio-03.jpg": [256, 384, 640, 828, 1080, 1200],

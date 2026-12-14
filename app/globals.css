@@ -96,6 +96,15 @@
     outline-offset: 3px;
   }
 
+  /* Burgundy measures 1.69:1 on ink and 1.43:1 on espresso — invisible. On
+     dark sections, and on the navbar while it floats over the hero, the ring
+     switches to ivory (≈17:1 on ink). */
+  .bg-ink :focus-visible,
+  .bg-espresso :focus-visible,
+  [data-surface="dark"] :focus-visible {
+    outline-color: var(--color-ivory);
+  }
+
   /* Images never overflow their column. */
   img, video {
     max-width: 100%;
