@@ -21,7 +21,11 @@ export function ServicePreview({ service, index }: ServicePreviewProps) {
   const numeral = String(index + 1).padStart(2, "0");
 
   return (
-    <article className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-14">
+    <article
+      // Target of the homepage <ServiceIndex>; scroll-mt clears the fixed navbar.
+      id={`service-${service.slug}`}
+      className="grid scroll-mt-24 grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-14"
+    >
       <Reveal
         className={`lg:col-span-7 ${reversed ? "lg:order-2 lg:col-start-6" : "lg:col-start-1"}`}
       >

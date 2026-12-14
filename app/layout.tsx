@@ -47,7 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         ) : null}
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:bg-ink focus:px-5 focus:py-3 focus:text-[0.6875rem] focus:tracking-[0.18em] focus:text-ivory focus:uppercase"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:bg-ink focus:px-5 focus:py-3 focus:text-[0.6875rem] focus:tracking-[0.18em] focus:text-ivory focus:uppercase focus-visible:outline-ivory"
         >
           Skip to content
         </a>
