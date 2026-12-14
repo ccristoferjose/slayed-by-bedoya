@@ -1,7 +1,8 @@
 "use client";
 
 import { createWhatsAppUrl } from "@/lib/whatsapp";
-import { trackEvent, type AnalyticsEvent } from "@/lib/analytics";
+import { whatsAppClickHandlers } from "@/lib/analytics";
+import type { CtaLocation, ServiceType } from "@/lib/whatsapp-tracking";
 
 export type WhatsAppButtonVariant = "solid" | "outline" | "quiet" | "link";
 
@@ -11,10 +12,10 @@ type WhatsAppButtonProps = {
   /** Pre-filled WhatsApp message. */
   message: string;
   variant?: WhatsAppButtonVariant;
-  /** GA4 event fired on click. */
-  event?: AnalyticsEvent;
-  /** Extra GA4 parameters, e.g. `{ service: "bridal" }`. */
-  eventParams?: Record<string, unknown>;
+  /** `service_type` sent with the `whatsapp_click` event. */
+  serviceType?: ServiceType;
+  /** `cta_location` sent with the `whatsapp_click` event. Omit for site-wide CTAs. */
+  ctaLocation?: CtaLocation;
   /**
    * Overrides the screen-reader label. Defaults to a sentence that makes the
    * destination clear, since "Ask About Soft Glam" alone doesn't say where it goes.
@@ -44,8 +45,8 @@ export function WhatsAppButton({
   label,
   message,
   variant = "solid",
-  event = "whatsapp_service_click",
-  eventParams,
+  serviceType = "general",
+  ctaLocation,
   srLabel,
   className = "",
 }: WhatsAppButtonProps) {
@@ -54,7 +55,7 @@ export function WhatsAppButton({
       href={createWhatsAppUrl(message)}
       target="_blank"
       rel="noopener noreferrer"
-      onClick={() => trackEvent(event, eventParams)}
+      {...whatsAppClickHandlers(serviceType, ctaLocation)}
       aria-label={srLabel ?? `${label} — opens a WhatsApp conversation in a new tab`}
       className={`${base} ${variants[variant]} ${className}`}
     >

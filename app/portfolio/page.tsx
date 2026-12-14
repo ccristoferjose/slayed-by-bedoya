@@ -43,8 +43,6 @@ export default function PortfolioPage() {
               <WhatsAppButton
                 label="Ask About Availability on WhatsApp"
                 message={whatsappMessages.portfolio}
-                event="whatsapp_service_click"
-                eventParams={{ location: "portfolio_footer" }}
               />
             </div>
           </Reveal>

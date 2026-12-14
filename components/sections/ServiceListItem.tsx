@@ -2,19 +2,18 @@ import Link from "next/link";
 import type { Service } from "@/lib/services";
 import { Reveal } from "@/components/ui/Reveal";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+import { serviceTypeFor } from "@/lib/whatsapp-tracking";
 
 type ServiceListItemProps = {
   service: Service;
   delay?: number;
-  /** Where the click happened, for GA4. */
-  location: string;
 };
 
 /**
  * A rule-separated editorial row — name, detail, action. Not a card.
  * Duration and price render only when a real value exists on the service.
  */
-export function ServiceListItem({ service, delay = 0, location }: ServiceListItemProps) {
+export function ServiceListItem({ service, delay = 0 }: ServiceListItemProps) {
   const hasMeta = Boolean(service.duration || service.startingPrice);
 
   return (
@@ -89,8 +88,8 @@ export function ServiceListItem({ service, delay = 0, location }: ServiceListIte
           label={service.ctaLabel}
           message={service.whatsappMessage}
           variant="outline"
-          event="whatsapp_service_click"
-          eventParams={{ service: service.slug, location }}
+          serviceType={serviceTypeFor(service.slug)}
+          ctaLocation="service_card"
           className="w-full lg:w-auto"
         />
         {service.hasDetailPage ? (

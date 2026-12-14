@@ -77,8 +77,6 @@ export function Navbar() {
               label="Contact on WhatsApp"
               message={whatsappMessages.general}
               variant={overlay ? "solid" : "solid"}
-              event="whatsapp_nav_click"
-              eventParams={{ location: "navbar" }}
               className={
                 overlay
                   ? "!bg-ivory !text-ink px-6 py-3 min-h-0 hover:!bg-nude"

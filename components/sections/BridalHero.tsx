@@ -32,8 +32,8 @@ export function BridalHero() {
             <WhatsAppButton
               label="Ask About Your Wedding Date"
               message={whatsappMessages.bridalDate}
-              event="whatsapp_bridal_click"
-              eventParams={{ location: "bridal_hero" }}
+              serviceType="bridal"
+              ctaLocation="hero"
               className="!bg-ivory !text-ink hover:!bg-nude"
             />
             <Link

@@ -9,6 +9,7 @@ import { Container } from "@/components/ui/Container";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Reveal } from "@/components/ui/Reveal";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+import { serviceTypeFor } from "@/lib/whatsapp-tracking";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 
 export function generateStaticParams() {
@@ -123,8 +124,8 @@ export default async function ServiceDetailPage({ params }: PageProps<"/services
                   <WhatsAppButton
                     label={service.ctaLabel}
                     message={service.whatsappMessage}
-                    event="whatsapp_service_click"
-                    eventParams={{ service: service.slug, location: "service_detail" }}
+                    serviceType={serviceTypeFor(service.slug)}
+                    ctaLocation="service_page"
                   />
                   <Link
                     href="/portfolio"
@@ -187,6 +188,8 @@ export default async function ServiceDetailPage({ params }: PageProps<"/services
         heading={`Ask about ${service.name.toLowerCase()}`}
         body="Send your date and any details about the event, and you'll get availability and pricing back in the same conversation."
         message={service.whatsappMessage}
+        serviceType={serviceTypeFor(service.slug)}
+        ctaLocation="service_page"
         image={service.image ?? "/images/final-cta.jpg"}
         imageAlt={service.imageAlt ?? "Beauty portrait by Slayed by Bedoya"}
       />

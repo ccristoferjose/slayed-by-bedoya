@@ -96,8 +96,7 @@ export function ProfessionalCreative() {
               <WhatsAppButton
                 label="Professional Inquiry via WhatsApp"
                 message={whatsappMessages.professional}
-                event="whatsapp_professional_click"
-                eventParams={{ location: "home_professional" }}
+                ctaLocation="service_card"
                 className="!bg-ivory !text-ink hover:!bg-nude"
               />
               <Link

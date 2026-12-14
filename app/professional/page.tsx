@@ -63,8 +63,7 @@ export default function ProfessionalPage() {
                 <WhatsAppButton
                   label="Start a Professional Inquiry"
                   message={whatsappMessages.professionalBrief}
-                  event="whatsapp_professional_click"
-                  eventParams={{ location: "professional_hero" }}
+                  ctaLocation="hero"
                   className="!bg-ivory !text-ink hover:!bg-nude"
                 />
               </div>
@@ -176,8 +175,7 @@ export default function ProfessionalPage() {
                 <WhatsAppButton
                   label="Start a Professional Inquiry"
                   message={whatsappMessages.professionalBrief}
-                  event="whatsapp_professional_click"
-                  eventParams={{ location: "professional_brief" }}
+                  ctaLocation="service_page"
                   className="!bg-ivory !text-ink hover:!bg-nude"
                 />
               </div>

@@ -11,6 +11,7 @@ import { Container } from "@/components/ui/Container";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Reveal } from "@/components/ui/Reveal";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+import type { ServiceType } from "@/lib/whatsapp-tracking";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { BridalHero } from "@/components/sections/BridalHero";
 import { BridalExperience } from "@/components/sections/BridalExperience";
@@ -24,13 +25,21 @@ export const metadata: Metadata = pageMetadata({
 });
 
 /** Real offerings assembled for brides — each maps to an existing service. */
-const bridalServices = [
+const bridalServices: {
+  name: string;
+  body: string;
+  href: string | null;
+  cta: string;
+  message: string;
+  serviceType: ServiceType;
+}[] = [
   {
     name: "Bridal Makeup",
     body: "Wedding-day makeup designed around your features, your dress, the venue's light, and how the day is photographed. Planned to last from the first look onward.",
     href: "/services/bridal",
     cta: "Ask About Bridal Makeup",
     message: whatsappMessages.bridal,
+    serviceType: "bridal",
   },
   {
     name: "Bridal Party & Family",
@@ -38,6 +47,7 @@ const bridalServices = [
     href: null,
     cta: "Ask About Bridal Party Makeup",
     message: whatsappMessages.bridalParty,
+    serviceType: "bridal",
   },
   {
     name: "Lash & Brow Before the Wedding",
@@ -45,6 +55,7 @@ const bridalServices = [
     href: "/services/lash-lift",
     cta: "Ask About Lash & Brow",
     message: whatsappMessages.lashBrow,
+    serviceType: "general",
   },
 ];
 
@@ -164,8 +175,8 @@ export default function BridalPage() {
                     label={service.cta}
                     message={service.message}
                     variant="outline"
-                    event="whatsapp_bridal_click"
-                    eventParams={{ service: service.name, location: "bridal_services" }}
+                    serviceType={service.serviceType}
+                    ctaLocation="service_card"
                     className="w-full lg:w-auto"
                   />
                   {service.href ? (
@@ -180,7 +191,7 @@ export default function BridalPage() {
         </Container>
       </section>
 
-      <BridalExperience showSecondaryCta={false} />
+      <BridalExperience showSecondaryCta={false} ctaLocation="service_page" />
 
       {/* Bridal party */}
       <section aria-labelledby="bridal-party" className="py-20 lg:py-28">
@@ -220,8 +231,8 @@ export default function BridalPage() {
                 <WhatsAppButton
                   label="Ask About Bridal Party Makeup"
                   message={whatsappMessages.bridalParty}
-                  event="whatsapp_bridal_click"
-                  eventParams={{ location: "bridal_party" }}
+                  serviceType="bridal"
+                  ctaLocation="service_page"
                 />
               </div>
             </Reveal>
@@ -260,6 +271,8 @@ export default function BridalPage() {
         image="/images/service-bridal.jpg"
         imageAlt="Bridal makeup portrait with a soft luminous complexion"
         message={whatsappMessages.bridalDate}
+        serviceType="bridal"
+        ctaLocation="service_page"
         secondary={{ label: "View Portfolio", href: "/portfolio" }}
       />
     </>

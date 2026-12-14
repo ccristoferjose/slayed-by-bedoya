@@ -47,8 +47,7 @@ export function Education() {
                 label="Ask About Makeup Lessons"
                 message={service.whatsappMessage}
                 variant="outline"
-                event="whatsapp_service_click"
-                eventParams={{ service: service.slug, location: "home_education" }}
+                ctaLocation="service_card"
               />
               <Link href="/education" className="link-rule">
                 Details

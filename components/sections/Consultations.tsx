@@ -41,8 +41,7 @@ export function Consultations() {
           <WhatsAppButton
             label="Ask About a Consultation"
             message={service.whatsappMessage}
-            event="whatsapp_service_click"
-            eventParams={{ service: service.slug, location: "home_consultations" }}
+            ctaLocation="service_card"
           />
           <Link href="/beauty-consultation" className="link-rule">
             Details

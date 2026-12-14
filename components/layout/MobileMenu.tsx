@@ -85,8 +85,6 @@ export function MobileMenu({ open, onClose, currentPath }: MobileMenuProps) {
           <WhatsAppButton
             label="Contact on WhatsApp"
             message={whatsappMessages.general}
-            event="whatsapp_nav_click"
-            eventParams={{ location: "mobile_menu" }}
             className="w-full"
           />
           <div className="flex items-center justify-between">

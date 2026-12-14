@@ -70,7 +70,6 @@ export default function ServicesPage() {
                     key={service.slug}
                     service={service}
                     delay={index * 60}
-                    location={`services_${category.slug}`}
                   />
                 ))}
               </div>
@@ -80,12 +79,6 @@ export default function ServicesPage() {
                   <WhatsAppButton
                     label={category.cta.label}
                     message={category.cta.message}
-                    event={
-                      category.slug === "professional-creative"
-                        ? "whatsapp_professional_click"
-                        : "whatsapp_service_click"
-                    }
-                    eventParams={{ category: category.slug, location: "services_category" }}
                   />
                   <p className="text-sm text-taupe">
                     Prices and availability are confirmed directly in the conversation.
