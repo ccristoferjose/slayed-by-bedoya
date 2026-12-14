@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { createWhatsAppUrl, whatsappMessages } from "@/lib/whatsapp";
 import { whatsAppClickHandlers } from "@/lib/analytics";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
@@ -10,15 +11,22 @@ import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
  * sits on top of a hero's own CTA. On pages too short to scroll that far it
  * appears immediately — otherwise it would never appear at all.
  * No pulse, no bounce; it just waits there.
+ *
+ * It also stands aside while any element marked `data-hide-floating-whatsapp`
+ * is on screen (the homepage service index), where it would otherwise cover
+ * the links the visitor is choosing between.
  */
 export function FloatingWhatsApp() {
-  const [visible, setVisible] = useState(false);
+  const pathname = usePathname();
+  const [pastThreshold, setPastThreshold] = useState(false);
+  const [standAside, setStandAside] = useState(false);
+  const visible = pastThreshold && !standAside;
 
   useEffect(() => {
     const update = () => {
       const threshold = window.innerHeight * 0.8;
       const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-      setVisible(window.scrollY > threshold || scrollable < threshold);
+      setPastThreshold(window.scrollY > threshold || scrollable < threshold);
     };
 
     update();
@@ -29,6 +37,28 @@ export function FloatingWhatsApp() {
       window.removeEventListener("resize", update);
     };
   }, []);
+
+  // Re-run per route: this component lives in the root layout and survives
+  // client-side navigation, so the marked elements change underneath it.
+  useEffect(() => {
+    const targets = document.querySelectorAll("[data-hide-floating-whatsapp]");
+    if (targets.length === 0 || typeof IntersectionObserver === "undefined") return;
+
+    const onScreen = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) onScreen.add(entry.target);
+        else onScreen.delete(entry.target);
+      }
+      setStandAside(onScreen.size > 0);
+    });
+    targets.forEach((target) => observer.observe(target));
+    return () => {
+      observer.disconnect();
+      // Leaving the route: its marked elements are gone, so stop standing aside.
+      setStandAside(false);
+    };
+  }, [pathname]);
 
   return (
     <a

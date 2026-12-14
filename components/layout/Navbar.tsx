@@ -32,6 +32,7 @@ export function Navbar() {
   return (
     <>
       <header
+        data-surface={overlay ? "dark" : undefined}
         className={`fixed inset-x-0 top-0 z-40 transition-colors duration-500 ${
           overlay ? "bg-transparent" : "border-b border-ink/10 bg-ivory"
         }`}
